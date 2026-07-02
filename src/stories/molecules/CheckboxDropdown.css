@@ -1,0 +1,119 @@
+/* ── CheckboxDropdown ── */
+.cbdrop {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  position: relative;
+  min-width: 260px;
+}
+
+.cbdrop__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7a6f8a;
+  letter-spacing: 0.03em;
+}
+
+/* ── Trigger ── */
+.cbdrop__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #0d0d1f;
+  border: 2px solid #00e5ff;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #00e5ff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  box-shadow: 0 0 8px #00e5ff44;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.cbdrop__trigger:hover {
+  border-color: #7b2fff;
+  box-shadow: 0 0 12px #7b2fff66;
+  color: #bf7fff;
+}
+
+.cbdrop__trigger[aria-expanded='true'] {
+  border-color: #7b2fff;
+  box-shadow: 0 0 14px #7b2fff88;
+  color: #bf7fff;
+}
+
+/* Flecha animada */
+.cbdrop__arrow {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.cbdrop__trigger[aria-expanded='true'] .cbdrop__arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Lista desplegable (renderizada en portal, posición fixed via JS) ── */
+.cbdrop__list {
+  background: #0d0d1f;
+  border: 2px solid #7b2fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #7b2fff55, 0 2px 8px rgba(0,0,0,0.4);
+  overflow: hidden;
+  animation: cbdrop-open 0.15s ease;
+}
+
+@keyframes cbdrop-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Fila ── */
+.cbdrop__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1e1e3a;
+  transition: background-color 0.15s ease;
+}
+
+.cbdrop__row:last-child {
+  border-bottom: none;
+}
+
+.cbdrop__row:hover {
+  background-color: #15152e;
+}
+
+.cbdrop__row-text {
+  font-size: 0.9rem;
+  color: #c0c0e0;
+  font-weight: 500;
+}
+
+/* Estado vacío */
+.cbdrop__empty {
+  padding: 14px;
+  text-align: center;
+  color: #555580;
+  font-size: 0.85rem;
+}
+
+/* Estado cargando */
+.cbdrop__loading {
+  padding: 14px;
+  text-align: center;
+  color: #00e5ff88;
+  font-size: 0.85rem;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

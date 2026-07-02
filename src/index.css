@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Fuente base */
+body {
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  margin: 0;
+}

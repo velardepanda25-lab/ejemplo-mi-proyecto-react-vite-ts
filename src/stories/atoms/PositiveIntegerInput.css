@@ -1,0 +1,73 @@
+.positive-integer-input-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+.positive-integer-input-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7a6f8a;
+  letter-spacing: 0.03em;
+}
+
+.positive-integer-input-field {
+  width: 140px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #5a5070;
+  background-color: #f0e8ff;
+  border: 2px solid #d4bfff;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  /* Remove native number spinner arrows */
+  /* -moz-appearance: textfield; */
+}
+
+.positive-integer-input-field::-webkit-outer-spin-button,
+.positive-integer-input-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.positive-integer-input-field::placeholder {
+  color: #b8a8d8;
+}
+
+.positive-integer-input-field:hover {
+  border-color: #b89fe8;
+  background-color: #ece3ff;
+}
+
+.positive-integer-input-field:focus {
+  border-color: #a07ed8;
+  box-shadow: 0 0 0 3px rgba(160, 126, 216, 0.2);
+  background-color: #ece3ff;
+}
+
+.positive-integer-input-field.has-error {
+  border-color: #ffb3b3;
+  background-color: #fff0f0;
+  color: #b05050;
+}
+
+.positive-integer-input-field.has-error:focus {
+  border-color: #ff8a8a;
+  box-shadow: 0 0 0 3px rgba(255, 138, 138, 0.2);
+}
+
+.positive-integer-input-field:disabled {
+  background-color: #f5f0fa;
+  border-color: #e0d5f0;
+  color: #b0a0c8;
+  cursor: not-allowed;
+}
+
+.positive-integer-input-error {
+  font-size: 0.75rem;
+  color: #d06060;
+  margin-top: 2px;
+}
